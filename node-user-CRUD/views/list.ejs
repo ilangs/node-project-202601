@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello page (EJS)</h1>
+    <hr>
+    <p>
+        <table border="1" width="500">
+            <tr>
+                <th>NO</th>
+                <th>USER</th>
+                <th>EMAIL</th>
+            </tr>
+        <%
+            userArr.forEach(function(item, i) {
+        %>
+            <tr>
+                <td><%= item.no %></td>
+                <td><a href="/detail?no=<%= item.no %>"><%= item.user %></a></td>
+                <td><%= item.email %></td>
+            </tr>
+        <%
+            });
+        %>
+        </table>
+    </p>
+    <p>
+        <a href="/">새 입력</a>
+    </p>
+</body>
+</html>

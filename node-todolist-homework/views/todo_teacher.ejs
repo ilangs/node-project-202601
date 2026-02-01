@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TodoList 2단계</title>
+</head>
+<body>
+  <h1>TodoList (GET 방식 2단계)</h1>
+
+  <h2>할 일 추가</h2>
+  <form action="/add" method="get">
+    <input type="text" name="title" placeholder="할 일을 입력하세요" />
+    <input type="submit" value="추가" />
+  </form>
+
+  <% if (editTodo) { %>
+    <h2>할 일 수정 (ID: <%= editTodo.id %>)</h2>
+    <form action="/update" method="get">
+      <input type="hidden" name="id" value="<%= editTodo.id %>" />
+      <input type="text" name="title" value="<%= editTodo.title %>" />
+      <input type="submit" value="수정 완료" />
+      <a href="/">취소</a>
+    </form>
+  <% } %>
+
+  <h2>목록</h2>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>할 일</th>
+        <th>상태</th>
+        <th>기능</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!todos || todos.length === 0) { %>
+        <tr><td colspan="4">등록된 할 일이 없습니다.</td></tr>
+      <% } %>
+
+      <% for (let i = 0; i < todos.length; i++) { %>
+        <tr>
+          <td><%= todos[i].id %></td>
+          <td><%= todos[i].title %></td>
+          <td><%= todos[i].done ? '완료' : '진행중' %></td>
+          <td>
+            <a href="/toggle?id=<%= todos[i].id %>"><%= todos[i].done ? '미완료로' : '완료로' %></a>
+            <a href="/?editId=<%= todos[i].id %>">수정</a>
+            <a href="/delete?id=<%= todos[i].id %>" onclick="return confirm('삭제하시겠습니까?')">삭제</a>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>
