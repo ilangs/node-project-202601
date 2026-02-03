@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node & React 학습용 CRUD</title>
+    <style>
+        .done { text-decoration: line-through; color: gray;}
+        table { width: 70%; border-collapse: collapse; margin-top: 20px;}
+        th, td {border: 1px solid #ddd; padding: 10px; text-align: center;}
+    </style>
+</head>
+<body>
+    <h1>할 일 관리 (CRUD 연습)</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="제목" required>
+        <input type="text" name="content" placeholder="내용">
+        <button type="submit">등록</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>제 목</th>
+                <th>내 용</th>
+                <th>관 리</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% list.forEach(item => { %>
+                <tr class="<%= item.done ? 'done' : '' %>">
+                    <td><%= item.id %></td>
+                    <td><%= item.title %></td>
+                    <td><%= item.content %></td>
+                    <td>
+                        <a href="/toggle/<%= item.id %>"><%= item.done ? "[완료]" : "[진행 중]" %></a>
+                        <a href="/delete/<%= item.id %>" onclick="return confirm('삭제할까요?')">[삭제]</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>
